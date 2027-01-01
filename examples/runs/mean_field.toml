@@ -1,0 +1,17 @@
+# scrwalk examples/runs/mean_field.toml
+[complex]
+kind = "linial_meshulam"
+n = 80
+p = 1.0
+seed = 0
+
+[walk]
+chains = 64
+density = 0.3
+seed = 1
+rate_scale = 0.0125  # 1 / n
+engine = "rejection"  # or "gillespie", "tau_leap" (with step = 0.01)
+device = "cpu"        # or "metal" (Mac), "auto" (GPU if there is one)
+
+[output]
+times = [0, 1, 2, 4, 8]

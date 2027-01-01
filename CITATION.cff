@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "Please cite the article that defines the walk, and this software if you use it."
+title: "SCRWalk: cycle-valued random walks on simplicial complexes"
+type: software
+version: 2.0.0
+license: BSD-3-Clause
+authors:
+  - family-names: Vuong
+    given-names: Christophe
+repository-code: "https://github.com/cvukb/SCRWalk"
+preferred-citation:
+  type: article
+  title: "Random walks on simplicial complexes"
+  authors:
+    - {family-names: Bonis, given-names: Thomas}
+    - {family-names: Decreusefond, given-names: Laurent}
+    - {family-names: Tran, given-names: Viet Chi}
+    - {family-names: Zhang, given-names: Zhihan Iris}
+  year: 2024
+  journal: "arXiv preprint arXiv:2404.08803"
+  url: "https://arxiv.org/abs/2404.08803"

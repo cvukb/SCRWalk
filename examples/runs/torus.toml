@@ -1,0 +1,14 @@
+# scrwalk examples/runs/torus.toml
+[complex]
+kind = "torus"
+columns = 48
+rows = 48
+
+[walk]
+chains = 1000
+start = { disc = 15.0 }
+seed = 2
+engine = "gillespie"
+
+[output]
+times = [0, 2, 20, 60]
