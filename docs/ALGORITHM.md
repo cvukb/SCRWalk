@@ -51,6 +51,8 @@ compiled at run time, so Xcode is not needed.
 | `mean_field` | limit `n → ∞` | independent of `n` | dense complexes ([proof](PROOF.md)) |
 | `anneal` | not the walk: an optimiser | `O(D log N)` per step | tight cycles around holes |
 
+Measured speeds: [PERFORMANCE.md](PERFORMANCE.md).
+
 `N` is the number of cofaces and `D` the number of cofaces per face.
 ¹ Up to the generator and the 24-bit clock: each waiting time is rounded by less than one part in a million of its mean in
 ordinary use. Events are never skipped.

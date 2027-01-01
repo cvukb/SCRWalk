@@ -79,6 +79,7 @@ Apple M3 Pro, full complex on 64 vertices (41 664 triangles). Tau-leaping is whe
 14.4 billion triangle updates per second, against 1.0 billion for the processor. For the exact walk by rejection, the processor wins
 clearly up to 1024 chains, and the two are level at 4096, near 500 million proposals per second. Gillespie runs on the processor only,
 at up to 3.5 million jumps per second. Read these speeds as orders of magnitude: they change with the load of the machine.
+Setup, method and full table: [docs/PERFORMANCE.md](docs/PERFORMANCE.md).
 
 ## How it works
 
