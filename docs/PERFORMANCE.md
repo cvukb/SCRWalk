@@ -73,12 +73,23 @@ values are not used. The third run agrees with the first within about 10 %. The 
 
 ## 5. Which engine and device to choose
 
-These lines hold for this complex and this machine.
+Updates per second do not compare engines. What counts is the simulated time. Take one unit of time of the benchmark (rates divided by
+64, the number of vertices) for one chain:
 
-* Exact walk, up to about a thousand chains: rejection on the processor.
-* Exact walk, 4096 chains: rejection on either device, they are level. More chains were not measured.
-* Tau-leaping, if its error is acceptable: the GPU, from one chain on. It is about 14 times faster than the processor with many chains.
-* Gillespie makes fewer jumps per second than rejection here. It is meant for sparse chains, which this benchmark does not measure.
+* It holds about 500 jumps. This comes from the jumps and the updates of tau-leaping on the processor.
+* Exact rejection on the processor makes 47 to 62 million jumps per second from 64 chains on. It simulates about 100 thousand units
+  per second.
+* Tau-leaping with step 0.02 examines 50 × 41 664 = 2.1 million triangles per unit. At 14.4 billion per second, the GPU simulates about
+  7 thousand units per second, and the result is approximate.
+
+So, for this complex and this machine:
+
+* **Exact rejection on the processor is the first choice.** It is more than ten times faster than tau-leaping on the GPU for the same
+  simulated time.
+* With 4096 chains, rejection is as fast on the GPU as on the processor. More chains were not measured.
+* Tau-leaping on the GPU is about 14 times faster than on the processor. It can only beat rejection when each triangle fires often
+  during a step, that is with large coefficients. This was not measured. A larger step is faster, with a larger error.
+* Gillespie makes fewer jumps per second than rejection here. It is meant for sparse chains, which were not measured.
 
 ## 6. Adding another machine
 

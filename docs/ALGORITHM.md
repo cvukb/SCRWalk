@@ -45,7 +45,7 @@ compiled at run time, so Xcode is not needed.
 | --- | --- | --- | --- |
 | `rejection` | exact¹ | `O(1)` per proposal, `N·(k+2)·max∣σ∣ / Σ∣w∣` proposals per jump | dense chains; GPU for thousands of chains only |
 | `gillespie` | exact¹ | `O(D log N)` per jump, no rejection | sparse chains on large complexes |
-| `tau_leap` | error `O(step)` | `O(N)` per step, whatever the number of jumps | very many jumps per unit of time; best use of the GPU |
+| `tau_leap` | error `O(step)` | `O(N)` per step, whatever the number of jumps | large coefficients, when each coface fires often in a step; GPU |
 | `langevin` | Gaussian approximation | `O(N)` per step | large coefficients |
 | `expected` | exact mean, no noise | `O(N)` per step | checks, heat flow `exp(−tL↑)` |
 | `mean_field` | limit `n → ∞` | independent of `n` | dense complexes ([proof](PROOF.md)) |

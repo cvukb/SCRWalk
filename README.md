@@ -75,10 +75,11 @@ step, far above the noise between two exact engines (40 000 chains).
 
 ![Speed of the processor and of the GPU against the number of chains](docs/images/benchmark.png)
 
-Apple M3 Pro, full complex on 64 vertices (41 664 triangles). Tau-leaping is where the GPU wins, already with one chain: up to
-14.4 billion triangle updates per second, against 1.0 billion for the processor. For the exact walk by rejection, the processor wins
-clearly up to 1024 chains, and the two are level at 4096, near 500 million proposals per second. Gillespie runs on the processor only,
-at up to 3.5 million jumps per second. Read these speeds as orders of magnitude: they change with the load of the machine.
+Apple M3 Pro, full complex on 64 vertices (41 664 triangles). **The exact walk by rejection, on the processor, is the first choice
+here**: about 500 million proposals and 50 to 60 million jumps per second. The GPU is slower up to 1024 chains and level at 4096. For
+tau-leaping the GPU is about 14 times faster than the processor (14.4 against 1.0 billion triangle updates per second). But each step
+examines every triangle, so for the same simulated time it stays more than ten times slower than exact rejection. Gillespie, on the
+processor only, makes up to 3.5 million jumps per second. These speeds are orders of magnitude and change with the load of the machine.
 Setup, method and full table: [docs/PERFORMANCE.md](docs/PERFORMANCE.md).
 
 ## How it works
