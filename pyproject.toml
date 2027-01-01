@@ -1,0 +1,42 @@
+[build-system]
+requires = ["scikit-build-core>=1.0,<2"]
+build-backend = "scikit_build_core.build"
+
+[project]
+name = "scrwalk"
+version = "2.0.0"
+description = "Cycle-valued random walks on simplicial complexes, on CPU and Apple GPU"
+readme = "README.md"
+license = "BSD-3-Clause"
+license-files = ["LICENSE"]
+authors = [{ name = "Christophe Vuong" }]
+requires-python = ">=3.11"
+dependencies = ["numpy>=2.0"]
+
+[project.scripts]
+scrwalk = "scrwalk.__main__:main"
+
+[dependency-groups]
+dev = ["clang-format==23.1.8", "matplotlib>=3.9", "pillow>=10", "pytest>=8", "ruff==0.17.8", "scipy>=1.13"]
+
+[tool.scikit-build]
+minimum-version = "1.0"
+cmake.version = ">=3.24"
+cmake.build-type = "Release"
+ninja.version = ">=1.11"
+build-dir = "build/python"
+wheel.packages = ["python/scrwalk"]
+wheel.py-api = "py3"  # the library has a plain C interface: one wheel for every Python 3
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "NPY", "SIM", "RUF"]
+ignore = ["RUF001", "RUF002", "RUF003"]
+
+[tool.uv]
+cache-keys = [{ file = "pyproject.toml" }, { file = "CMakeLists.txt" }, { file = "include/**" }, { file = "src/**" }, { file = "metal/**" }]
